@@ -19,7 +19,6 @@
 # along with the oclock python package.
 # If not, see <https://www.gnu.org/licenses/>
 
-import tkinter as tk
 from datetime import timedelta
 
 from threading import Thread
@@ -27,6 +26,13 @@ from queue import Queue
 
 from . import Timer
 from .general import parse_time
+
+try:
+    import tkinter as tk
+    TK_INSTALLED = True
+except ImportError:
+    tk = None
+    TK_INSTALLED = False
 
 
 # ========================== Appearance parameters ===========================
@@ -66,6 +72,13 @@ class Countdown:
             (e.g. ::5 for 5 seconds, or 1:30: for 1.5 hours)
             see oclock.parse_time() for details.
         """
+        if not TK_INSTALLED:
+            raise ImportError(
+                "oclock.Countdown requires tkinter, which is not installed. "
+                "All other non-GUI oclock features (Timer, measure_duration, ...) "
+                "still work without tkinter."
+            )
+
         self.total_time = parse_time(time_str)  # timedelta
         self.timer = Timer(interval=0.2)  # check remaining time every 0.2s
 

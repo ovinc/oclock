@@ -9,7 +9,13 @@ authors = [
 ]
 description = " Tools for timed, no-drift loops of constant duration, and other misc. timing tools (GUI countdown, context managers etc.)"
 readme = "README.md"
-requires-python = ">=3.5"
+requires-python = ">=3.8"
+dependencies = [
+    # none: importlib.metadata is in the stdlib since Python 3.8
+    # (tkinter for the Countdown GUI is a system package, not pip-installable)
+]
+[project.optional-dependencies]
+test = ["pytest", "numpy"]   # for the test suite (README: run `pytest` from repo root)
 keywords = [
     "timing",
     "loops",
@@ -26,9 +32,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
 ]
-dependencies = [
-    "importlib-metadata",
-]
 dynamic = ["version"]
 
 [project.urls]
@@ -41,3 +44,6 @@ exclude = ["media",]
 
 [tool.setuptools_scm]
 # can be empty if no extra settings are needed, presence enables setuptools-scm
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

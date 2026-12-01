@@ -20,13 +20,18 @@
 # If not, see <https://www.gnu.org/licenses/>
 
 from .timer import Timer
-from .countdown import Countdown
+from .countdown import Countdown, TK_INSTALLED
 from .general import parse_time, measure_time, measure_duration, after
 from .loop import loop, interactiveloop
 from .event import Event
 
-# from importlib.metadata import version (only for python 3.8+)
-from importlib_metadata import version
+from importlib.metadata import version
+
+__all__ = [
+    "Timer", "Countdown", "TK_INSTALLED",
+    "parse_time", "measure_time", "measure_duration", "after",
+    "loop", "interactiveloop", "Event",
+]
 
 __version__ = version("oclock")
 __author__ = "Olivier Vincent"

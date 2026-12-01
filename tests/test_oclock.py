@@ -4,9 +4,21 @@ import time
 import threading
 import random
 
+import pytest
+import oclock
+
 from oclock.performance import performance_test
-from oclock import Timer, Countdown, loop
+from oclock import Timer, Countdown, loop, TK_INSTALLED
 from oclock import parse_time, measure_time, measure_duration, after
+from oclock import Event
+
+
+def test_tk_installed_flag():
+    """TK_INSTALLED is a bool; Countdown raises ImportError if False."""
+    assert isinstance(TK_INSTALLED, bool)
+    if not TK_INSTALLED:
+        with pytest.raises(ImportError):
+            Countdown('::1')
 
 
 def test_timer():
@@ -52,6 +64,18 @@ def test_decorator():
     assert round(timer.pause_time, 1) == dt
 
 
+def test_event():
+    """Test Event class mimicking threading.Event (set/clear/is_set/wait)."""
+    ev = Event()
+    assert not ev.is_set()
+    ev.set()
+    assert ev.is_set()
+    assert ev.wait(timeout=0.1) is True
+    ev.clear()
+    assert not ev.is_set()
+    assert ev.wait(timeout=0.05) is False
+
+
 def test_parse():
     """Test parsing of time strings."""
     t1 = parse_time('::5')
@@ -71,10 +95,11 @@ def test_measure_time():
     with measure_time() as timing:
         time.sleep(1)
     assert round(timing['dt (s)'], 1) == 0.5
+    assert 'time (unix)' in timing
 
 
 def test_measure_duration():
-    """Test measure_time() context manager."""
+    """Test measure_duration() context manager."""
     with measure_duration() as duration:
         time.sleep(1)
     assert round(duration['duration (s)'], 1) == 1
@@ -89,7 +114,8 @@ def test_after():
     assert result == 3.14
 
 
+@pytest.mark.skipif(not TK_INSTALLED, reason="tkinter (libtk) not available on this system")
 def test_countdown():
-    """Test interactive countdown."""
+    """Test interactive countdown (GUI; skipped on headless systems)."""
     countdown = Countdown('::5')
     assert countdown.done

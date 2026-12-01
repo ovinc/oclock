@@ -15,7 +15,7 @@ The timing (interval) and execution (pause/stop etc.) can be modified in real ti
 ### Other tools
 
 - `Event`: class mimicking `threading.Event()` but with much better sleeping time accuracy.
-- `Countdown`: a class that starts a GUI countdown timer.
+- `Countdown`: a class that starts a GUI countdown timer (requires *tkinter*; check availability with `oclock.TK_INSTALLED`. All other oclock features are pure Python and work without it, e.g. on headless servers).
 - `parse_time()` function: returns a `datetime.timedelta` from a time string (e.g. `':2:25'` for 2 minutes and 25 seconds).
 - `measure_time()` and `measure_duration()` functions: are context managers for measuring time and execution times / time uncertainty of encapsulated commands.
 - `after()` allows the user to run a function after a pre-defined waiting time.
@@ -175,6 +175,8 @@ Countdown('1:45:')         # start timer of duration 1 hour 45 minutes
 (the inputs are of the same format as from the terminal, see above).
 
 When countdown is finished, 'Done' is displayed for 5 seconds in the GUI while the console displays *Countdown finished* and emits a sound. Then the time passed since the end of countdown is displayed as a negative value in red. The program stops when the GUI window is closed.
+
+**Note**: the GUI requires *tkinter* (system package, e.g. `libtk8.6`), which is not always present (headless machines, minimal containers). The `oclock` package imports without tkinter; `oclock.TK_INSTALLED` is `True`/`False` accordingly, and instantiating `Countdown` without tkinter raises `ImportError`.
 
 
 ## Parse time function
@@ -379,7 +381,12 @@ Version number is automatically extracted from git tag using *setuptools_scm*. G
 
 # Requirements
 
-Python >= 3.5
+# Requirements
+
+Python >= 3.8
+
+Optional:
+- *tkinter*: only for the `Countdown` GUI; check with `oclock.TK_INSTALLED`
 
 # Author
 
