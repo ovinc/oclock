@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools", "setuptools-scm"]
+requires = ["setuptools>=61", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,15 +7,9 @@ name = "oclock"
 authors = [
     {name = "Olivier Vincent", email = "ovinc.py@gmail.com"},
 ]
-description = " Tools for timed, no-drift loops of constant duration, and other misc. timing tools (GUI countdown, context managers etc.)"
+description = "Tools for timed, no-drift loops of constant duration, and other misc. timing tools (GUI countdown, context managers etc.)"
 readme = "README.md"
 requires-python = ">=3.8"
-dependencies = [
-    # none: importlib.metadata is in the stdlib since Python 3.8
-    # (tkinter for the Countdown GUI is a system package, not pip-installable)
-]
-[project.optional-dependencies]
-test = ["pytest", "numpy"]   # for the test suite (README: run `pytest` from repo root)
 keywords = [
     "timing",
     "loops",
@@ -32,7 +26,14 @@ classifiers = [
     "Operating System :: OS Independent",
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
 ]
+dependencies = [
+    # none: importlib.metadata is in the stdlib since Python 3.8
+    # (tkinter for the Countdown GUI is a system package, not pip-installable)
+]
 dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest", "numpy"]   # for the test suite (README: run `pytest` from repo root)
 
 [project.urls]
 Homepage = "https://github.com/ovinc/oclock"
@@ -40,7 +41,7 @@ Documentation = "https://github.com/ovinc/oclock/README.md"
 Repository = "https://github.com/ovinc/oclock.git"
 
 [tool.setuptools.packages.find]
-exclude = ["media",]
+exclude = ["media"]
 
 [tool.setuptools_scm]
 # can be empty if no extra settings are needed, presence enables setuptools-scm
